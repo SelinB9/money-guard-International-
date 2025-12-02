@@ -1,0 +1,69 @@
+:root{
+ 
+
+
+/*arka planlar*/
+   --gradient-bg-main:linear-gradient(135deg,#2E1746 0%,#2E225F 100%);
+   --color-bg-main:#101010;
+
+/* (buton vurgu ve gölgeler)*/
+  --gradient-button:linear-gradient(90deg,#FFC727 0%,#9E40BA 50%,#7000FF 100%);
+  --shadow-button: 1px 9px 15px 0px rgba(0,0,0,0.2);
+
+/*(grafik için temel tanımlar) */
+  --color-chart-base:#390096; /*ana dolgu rengi koyu mor*/
+  --color-chart-top-stop:#ffffff; /*üstteki açık renk*/
+  --rgb-chart-base: 57,0,150;/*grafik dolgu rengi(ana mor rengin rgb değeri) yarı saydam*/
+
+ /*(grafik alan gradyanı)*/
+   --color-chart-area-fill-20-opacity:rgba(var(--rgb-chart-base),0.2);
+    /* Alan Dolgusu (Area Fill) Gradyan Alt Durağı için RGBA tanımı */
+    /* Buraya RGB sayı değişkenini kullanarak opaklık ekliyoruz. */
+
+ /*(grafik çizgisi)*/
+ --color-chart-line:#FF868D;
+
+/* ==================================== */
+    /* METİN VE İKONLAR (Text & Icons)      */
+    /* ==================================== */
+    --color-text-primary: #fbfbfb;/* Başlıklar ve Birincil Metin */
+    --color-text-secondary: #623F8B;/* İkincil Metin ve Açıklamalar */
+    --color-icon-violet: #734AEF;/* "icon violet" karşılığı */
+    --color-text-button: #FFFFFF;/* "text button" karşılığı */
+    --color-text-dashboard:#FF868D;/* "text dashboard" karşılığı */
+    --color-text-40-opacity: rgba(255, 255, 255, 0.4);/* Metin için %40 opaklık (Figma'daki 'text 40% opacity' karşılığı) */
+    --color-text-60-opacity:rgba(255, 255, 255, 0.6);
+    /* ==================================== */
+    /* KONTROLLER VE ÇİZGİLER (UI Elements) */
+    /* ==================================== */
+    --color-border: #5A5A5A;/* Hafif vurgu gerektiren ince çizgiler (Daha belirgin) */
+    --color-shadow-card: rgba(0, 0, 0, 0.25);/* Kartlar için derin gölge */
+    --color-yellow: #FFD700; /* Grafik/Vurgu için sarı tonu (Figma'da görülen 'yellow' karşılığı) */
+    --color-border-60-opacity: rgba(255, 255, 255, 0.6);/* Figma'daki 'white 60%' karşılığı (Örn: Tablo border) */
+
+    /* ==================================== */
+    /* GENEL FONT VE BOYUTLAR               */
+    /* ==================================== */
+    --font-family-primary: 'Poppins', sans-serif;/* Popüler ve modern font */
+    --spacing-unit: 8px; /* Genel boşluk sisteminin temel birimi (padding, margin vb.) */
+    --border-radius-base: 8px;/* Genel yuvarlak köşe boyutu */
+}
+
+/* HTML, BODY ve #ROOT'un ekranı tam kaplamasını sağla */
+html,
+body,
+#root {
+  height: 100%;
+  /* Dikeyde %100 yükseklik */
+  width: 100%;
+  /* Yatayda %100 genişlik */
+  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+  font-family: var(--font-family-primary);
+  /* Fontunuzu uygulayın */
+  line-height: 1.5;
+}

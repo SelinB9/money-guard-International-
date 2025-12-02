@@ -1,0 +1,49 @@
+.registerPage {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--gradient-bg-main);
+}
+
+/* Kaydırma Animasyonu Tanımlama */
+@keyframes infinite-scroll {
+ /* Görseli yavaşça yukarı (veya aşağı) kaydır */
+from { background-position: 0 0; }
+ to { background-position: 0 1000px; }/* 1000px yavaşça aşağı kaydır */
+}
+
+/* 1. Arka Plan Katmanı */
+.backgroundLayer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.4;
+    /* İsteğe bağlı, görselin rengini soluklaştırmak için: */
+   filter: grayscale(100%) brightness(0.7); 
+
+
+    /* GÖRSELİ CSS ARKA PLANI OLARAK EKLEME */
+    background-image: url('../../assets/Images/arkaplangorsel2.png');
+    /* Kendi yolunuzu kullanın */
+    background-repeat: repeat;
+    /* Görseli tekrar et */
+    background-size: contain;
+    /* Görselin boyutunu koruyarak alanı doldurmaya çalış */
+
+    /* ANİMASYONU UYGULAMA */
+    animation: infinite-scroll 60s linear infinite;
+    /* 60 saniyede bir tur, doğrusal hızda, sonsuz tekrar */
+}
+
+/* Form Alanını Konumlandırma */
+.registerFormSection {
+    position: relative;
+    z-index: 2;
+}

@@ -1,0 +1,20 @@
+.container{
+background: var(--gradient-bg-main);
+display: flex;
+flex-direction: column;
+min-height: 100%;
+min-width: 100%;
+}
+
+
+.sidebarContent{
+display:flex;
+flex-grow: 1;/* Navbar'dan kalan tüm DİKEY alanı kapla */
+}
+
+.dashboardContent{
+color:var(--color-text-primary);
+flex-grow:1; /* Yatayda geriye kalan tüm alanı kapla */
+padding:calc(var(--spacing-unit) * 4);/* Tasarıma göre ana içerik etrafındaki boşluklar */
+overflow-x: hidden; /* Genellikle mobil ve tablet ekranlar için yatay kaydırma çubuğunu gizlemek gerekir. */
+}

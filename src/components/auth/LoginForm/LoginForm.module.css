@@ -1,0 +1,126 @@
+/* src/components/auth/LoginForm/LoginForm.module.css */
+*{z-index: 999;}
+.formlogin {
+    /* Formun ana kapsayıcısı */
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+   padding: 40px;
+    border-radius: var(--border-radius-base);
+    width: 400px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2), 0 15px 30px rgba(0, 0, 0, 0.8), inset 0 0 10px rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logoArea {
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 150px;
+    height: auto;
+}
+
+.title {
+    color: var(--color-text-primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.loginArea {
+    width: 100%;
+/* YENİ: Form içeriklerini diğer öğelerin üzerine çıkarır */
+    position: relative;
+    z-index: 100;
+}
+
+/* İkon ve Input'u yan yana getiren kapsayıcı */
+.inputGroup {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+    /* Tasarımdaki alt çizgi */
+    margin-bottom: 30px;
+    padding-bottom: 5px;
+   
+}
+
+.icon {
+    pointer-events: none;
+    width: 24px;
+    height: 24px;
+    margin-right: 15px;
+    /* PNG ikonların rengini değiştirmek zor olduğu için, bu kısım ikon dosyanıza bağlıdır. */
+}
+
+.inputField {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    /* Arkaplanı şeffaf yap */
+    padding: 10px 0;
+    color: var(--color-text-primary);
+    font-size: 1rem;
+    outline: none;
+    /* Odaklanmada oluşan çerçeveyi kaldır */
+}
+
+.inputField::placeholder {
+    color: var(--color-text-40-opacity);
+}
+
+/* Butonlar */
+.loginButton {
+
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 15px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    background: var(--gradient-button);
+    border: none;
+    border-radius: var(--border-radius-base);
+    color: var(--color-text-primary);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.registerLink {
+    /* Register butonuna benzemesi için stil veriliyor */
+   display: block;
+    padding: 15px;
+    background-color: var(--color-text-primary);
+    /* Beyaz/açık arkaplan */
+    border: none;
+    border-radius: var(--border-radius-base);
+    color: var(--color-text-secondary);
+    /* Koyu metin rengi */
+    font-size: 1.1rem;
+    text-decoration: none;
+    /* Alt çizgiyi kaldır */
+    text-align: center;
+    cursor: pointer;
+  
+}
+
+/*-------------------------*/
+/*İŞLEVSELLİK*/
+/*-------------------------*/
+/* ... (Mevcut tüm stiller) ... */
+
+/* Hata Mesajı Stili */
+.errorText {
+    color: #FF6347;
+    /* Parlak kırmızı */
+    font-size: 0.85rem;
+    margin-top: -25px;
+    margin-bottom: 20px;
+    text-align: left;
+    padding-left: 40px;
+}

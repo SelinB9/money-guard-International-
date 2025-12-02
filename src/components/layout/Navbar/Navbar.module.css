@@ -1,0 +1,43 @@
+.navbar{
+    background:var(--gradient-bg-main);
+   height:80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.userInfo {
+    display: flex;
+    align-items: center;
+    /* dikey ortalama */
+    gap: 20px;
+    /* iki span arasındaki yatay mesafe */
+}
+
+.logoutButton {
+    display: flex;
+    /* icon ve yazıyı yan yana koymak için */
+    align-items: center;
+    cursor: pointer;
+    color:var(--color-text-60-opacity);
+}
+
+.logoutIcon {
+    width: 20px;
+    height: 20px;
+    margin-right: 5px;
+    /* icon ile Exit yazısı arası boşluk */
+}
+.userName {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-text-60-opacity);
+}
+.logo{
+    width: 115px;
+    height: 48px;
+    top: 16px;
+    left: 16px;
+
+}

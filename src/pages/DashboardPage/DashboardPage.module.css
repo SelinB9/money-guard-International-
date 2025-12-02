@@ -1,0 +1,88 @@
+/* dashboard.module.css */
+
+/* --- Eski bileşen stilleri (Kısa tutuldu) --- */
+.dashboardContainer {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    position: relative;
+    /* FAB butonu için gereklidir */
+}
+
+/* ... Diğer stiller (headerContainer, title, subtitle, contentBox) ... */
+
+/* --- YENİ FAB BUTON STİLİ (plusIcon'a uyumlu) --- */
+
+.actionButton {
+    /* Butonu ekranın sağ altına sabitleme */
+    position: fixed;
+    /* veya absolute, eğer .dashboardContainer göre konumlanacaksa */
+    bottom: 3rem;
+    /* Alttan boşluk */
+    right: 3rem;
+    /* Sağdan boşluk */
+    z-index: 1000;
+    /* Diğer her şeyin üstünde görünmesi için */
+
+    /* Görünüm ve Boyut */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    /* Yuvarlak şekil */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+
+    /* Resimdeki gradyan renkleri */
+    background: linear-gradient(135deg, #FF6B6B, #9B59B6);
+    /* Turuncu-Mor Örneği */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    /* Derin gölge */
+}
+
+/* Hover Efekti */
+.actionButton:hover {
+    transform: scale(1.08);
+    /* Hafif büyütme */
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Aktif Durum */
+.actionButton:active {
+    transform: scale(1.0);
+    opacity: 0.9;
+}
+
+/* İKON STİLİ */
+/* Bu sınıf, butondaki <img> etiketine uygulanmalıdır */
+.Icon {
+    width: 28px;
+    /* İkon boyutu */
+    height: 28px;
+    filter: brightness(0) invert(1);
+    /* İkonu beyaz yapar (png/svg ise) */
+}
+
+/* Duyarlı Tasarım (Küçük ekranlar için konumu küçültme) */
+@media (max-width: 768px) {
+    .actionButton {
+        width: 50px;
+        height: 50px;
+        bottom: 2rem;
+        right: 1rem;
+    }
+
+    .plusIcon {
+        width: 24px;
+        height: 24px;
+    }
+}

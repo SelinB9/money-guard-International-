@@ -1,0 +1,183 @@
+/*
+===================================================================
+CATEGORY SELECT CSS (CategorySelect.module.css)
+===================================================================
+*/
+
+/* 1. Kapsayıcı (Wrapper) */
+/*
+===================================================================
+CATEGORY SELECT CSS (CategorySelect.module.css)
+===================================================================
+*/
+
+/* 1. Kapsayıcı (Wrapper) */
+.categorySelectWrapper {
+    position: relative;
+    /* İkonun mutlak konumda yerleşmesi için */
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* 2. Select Alanı (Select Field) */
+.selectField {
+    width: 100%;
+    padding: 8px 0;
+    /* Input alanlarıyla aynı dikey boşluk */
+    border: none;
+    /* Görseldeki gibi ince alt çizgi */
+    border-bottom: 1px solid var(--color-text-40-opacity);
+    background-color: transparent;
+    color: var(--color-text-60-opacity);
+    /* Varsayılan placeholder rengi */
+    font-size: 18px;
+    font-weight: 400;
+    outline: none;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    /* KRİTİK DÜZELTME: Tarayıcının varsayılan okunu tamamen kaldırır */
+    -webkit-appearance: none;
+    /* Chrome, Safari */
+    -moz-appearance: none;
+    /* Firefox */
+    appearance: none;
+    /* Genel Standart */
+
+    /* Metni ortalar */
+    text-align: center;
+    text-align-last: center;
+
+    /* Dropdown menüsünün üst üste binmesini engellemek için z-index verebiliriz */
+    z-index: 1;
+}
+
+/* Seçim yapıldıktan sonraki metin rengini ayarla */
+.selectField:not([value=""]) {
+    color: var(--color-text-primary);
+    /* Seçili metin rengi (Beyaz/Açık) */
+}
+
+
+/* 3. Özel İkon (Chevron) */
+.selectIcon {
+    /* İkonu tıklanamaz yapar, böylece tıklama select alanına gider */
+    pointer-events: none;
+    position: absolute;
+    /* SelectField'ın ortasına konumlandırır */
+    top: 50%;
+    right: 5px;
+    /* Sağdan boşluk */
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+
+    /* Gerekli renk ayarlamaları */
+    z-index: 2;
+    /* İkonun Select alanının üstünde görünmesini sağlar */
+}
+
+/* İkonun içindeki SVG'nin rengini ayarlar (Görseldeki gibi soluk beyaz) */
+.selectIcon path {
+    fill: none;
+    /* SVG'niz stroke kullanıyorsa fill: none olmalı */
+    stroke: var(--color-text-60-opacity);
+    /* Ok rengini ayarlar */
+}
+
+/* --- Select Option Stili (Açılır menü) --- */
+.selectOption {
+    background-color: var(--color-bg-modal-dropdown, #39115b);
+    color: var(--color-text-primary);
+    border: none;
+    text-align: left;
+    padding: 10px;
+}
+
+/* --- Hata Mesajı --- */
+.errorMessage {
+    color: var(--color-bg-modal-dropdown)/* ... (Hata mesajı stiliniz) ... */
+}
+
+/* 2. Select Alanı (Select Field) */
+/* 2. Select Alanı (Select Field) - GÜÇLENDİRİLMİŞ STİL */
+.selectField {
+    width: 100%;
+    padding: 8px 0;
+
+    /* Gerekli Sıfırlamalar */
+    border: none !important;
+    /* Tüm kenarlıkları sıfırla */
+    outline: none !important;
+    box-shadow: none !important;
+    /* Varsayılan gölgeyi sıfırla */
+
+    /* KRİTİK: ARKA PLANI ŞEFFAF YAP */
+    background-color: transparent !important;
+
+    /* Görseldeki gibi sadece alt çizgi */
+    border-bottom: 1px solid var(--color-text-40-opacity);
+
+    /* KRİTİK: Tarayıcının varsayılan okunu ve kutu stilini zorla kaldırır */
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+
+    color: var(--color-text-60-opacity);
+    font-size: 18px;
+    font-weight: 400;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    /* Metni ortalar */
+    text-align: center;
+    text-align-last: center;
+
+    z-index: 1;
+}
+
+/* Seçim yapıldıktan sonraki metin rengini ayarla */
+.selectField:not([value=""]) {
+    color: var(--color-text-primary);
+}
+
+/* 3. Özel İkon (Chevron) */
+.selectIcon {
+    /* İkonu tıklanamaz yapar, böylece tıklama select alanına gider */
+    pointer-events: none;
+    position: absolute;
+    /* SelectField'ın ortasına konumlandırır */
+    top: 50%;
+    right: 5px;
+    /* Sağdan boşluk */
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+
+    /* Gerekli renk ayarlamaları */
+    z-index: 2;
+    /* İkonun Select alanının üstünde görünmesini sağlar */
+}
+
+/* İkonun içindeki SVG'nin rengini ayarlar (Görseldeki gibi soluk beyaz) */
+.selectIcon path {
+    fill: none;
+    /* SVG'niz stroke kullanıyorsa fill: none olmalı */
+    stroke: var(--color-text-60-opacity);
+    /* Ok rengini ayarlar */
+}
+
+/* --- Select Option Stili (Açılır menü) --- */
+.selectOption {
+    background-color: var(--color-bg-modal-dropdown, #39115b);
+    color: var(--color-text-primary);
+    border: none;
+    text-align: left;
+    padding: 10px;
+}
+
+/* --- Hata Mesajı --- */
+.errorMessage {
+    color:var(--color-text-dashboard)
+    /* ... (Hata mesajı stiliniz) ... */
+}
