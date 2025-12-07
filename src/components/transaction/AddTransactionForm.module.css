@@ -1,0 +1,229 @@
+.formContainer {
+    /* MODAL ÇERÇEVESİ */
+    background-color: rgba(30, 25, 60, 0.8);
+    /* Koyu mor saydam zemin */
+    backdrop-filter: blur(25px);
+    border-radius: 20px;
+    padding: 30px 40px;
+    /* İçerik boşluğu */
+    max-width: 440px;
+   
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0px;
+    /* Ana öğeler arası boşluk */
+    box-shadow: 0 4px 60px rgba(0, 0, 0, 0.5);
+    color: var(--color-white);
+}
+
+/* BAŞLIK STİLİ */
+.title {
+    color: var(--color-text-button);
+    font-size: 30px;
+    /* Figma'daki başlık boyutu */
+    font-weight: 400;
+    /* Daha ince font (light) */
+    margin-bottom: 30px;
+    /* Toggle'dan biraz daha fazla boşluk */
+}
+
+/* --- KRİTİK: TOGGLE SWITCH YAPISI --- */
+.toggleSection {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    /* Metinler arası boşluğu azalt */
+    margin-bottom: 40px;
+    /* Input grubundan ayrım */
+    font-size: 16px;
+    font-weight: 600;
+    user-select: none;
+}
+
+/* Metin Stilleri */
+.toggleText {
+    transition: color 0.3s;
+    cursor: pointer;
+    text-transform: uppercase;
+    /* Metin büyük harf */
+    /* Figma'da Income sarımsı, Expense pembe */
+}
+
+.textIncomeActive{
+    color: #FFB62A;
+    
+}
+.textExpenseActive{
+    color: var(--color-chart-line);
+}
+
+.textExpenseInactive,
+.textIncomeInactive{
+    color:var(--color-text-40-opacity)
+}
+
+
+/* Switch Dış Yapısı */
+.switchOuter {
+    width: 80px;
+    height: 40px;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    background-color: var(--color-chart-top-stop);
+    /* Toggle zemin rengi (hafif saydam) */
+}
+
+/* Switch Topu (Toggle) */
+.switchToggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #FFB62A;
+    /* TOP turuncu */
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    /* Yaylı animasyon */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Topun Sağa Kayma Animasyonu */
+.toggleTranslate {
+    transform: translateX(40px);
+    
+   
+}
+
+/* Artı/Eksi İşareti (Topun içindeki renk) */
+.toggleSign {
+    font-size: 24px;
+    font-weight: 700;
+    
+    
+}
+
+.signIncome {
+    color:var(--color-text-button);
+}
+
+/* Income Top İç Rengi */
+.signExpense {
+    color: var(--color-text-button);
+   
+}
+
+
+
+
+/* --- INPUT, SELECT, COMMENT ALANLARI --- */
+/* Kategori ve Yorum için kullanılan genel input grubu */
+.inputGroup {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    /* Figma'daki Alt Çizgi */
+    padding-bottom: 8px;
+    /* Alt çizgiden boşluk */
+    margin-bottom: 20px;
+    /* Alanlar arası boşluk */
+}
+
+.selectField,
+.inputField {
+    background: transparent;
+    border: none;
+    padding: 10px 0;
+    /* Dikey boşluk */
+    color: var(--color-text-40-opacity);
+    font-size: 18px;
+    width: 100%;
+}
+
+.selectField {
+    cursor: pointer;
+}
+
+
+/* --- MİKTAR VE TARİH SATIRI STİLLERİ (inputRow) --- */
+.inputRow {
+    display: flex;
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    margin-bottom: 40px;
+    /* Butonlardan önce daha büyük boşluk */
+}
+
+.amountInput {
+    /* Yatay ayrım çizgisi */
+    border-right: 1px solid rgba(255, 255, 255, 0.4);
+    padding-right: 20px;
+    width: 50%;
+    text-align: left;
+    /* Metin placeholder stili (Figma'daki soluk renk) */
+
+}
+
+.amountInput::placeholder {
+    color: var(--color-text-60-opacity);
+}
+
+.datePicker {
+    padding-left: 20px;
+    
+    cursor: pointer;
+    color: var(--color-text-button);
+    /* Tarih metnini soluk gösterir */
+    background-color: transparent!important;
+    border:none;
+    
+    
+}
+
+/* --- BUTONLAR --- */
+.button {
+    width: 100%;
+    padding: 14px;
+    /* Buton yüksekliğini artır */
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: 700;
+    margin-top: 5px;
+    /* Boşluğu azalt */
+    transition: transform 0.2s;
+    text-transform: uppercase;
+}
+
+.addButton {
+    /* Figma'daki ADD butonu gradyanı */
+    background: var(--gradient-button);
+    color: var(--color-text-button);
+    box-shadow: 0 4px 8px rgba(255, 101, 150, 0.3);
+}
+
+.cancelButton {
+    /* Beyaz buton */
+    background-color: var(--color-chart-top-stop);
+    color: var(--color-text-secondary);
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.2);
+}
+
+.errorMessage {
+    color: var(--color-chart-line);
+    font-size: 14px;
+    text-align: left;
+    width: 100%;
+}
+.dateIcon{
+   display: flex;
+   align-items: center;
+   z-index: 1000;
+}

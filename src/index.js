@@ -8,8 +8,11 @@ import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react'; // <-- YENİ İMPORT
 // store.js dosyasından hem store hem de persistor'ı import ediyoruz
 import { store, persistor } from './redux/store'; // <-- İMPORT GÜNCELLENDİ
+import { setupTokenInterceptor } from './utils/api';
 
 // Diğer importlar (Store, Router vb.) burada yer alır
+
+setupTokenInterceptor(store);
 
 ReactDOM.createRoot(document.getElementById('root')).render(
 <React.StrictMode>

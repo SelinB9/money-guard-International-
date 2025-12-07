@@ -1,0 +1,25 @@
+.backdrop {
+    /* Tüm ekranı kapla */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+
+    /* Arka plan karartması */
+    background-color: rgba(0, 0, 0, 0.4);
+
+    /* Modalı ortala ve en üst katmana çıkar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    /* Tüm diğer elementlerin üstünde kalsın */
+}
+
+.modalContent {
+    /* Modal kutusunun içeriği için stil (boyut, arkaplan rengi vb.) */
+    position: relative;
+    overflow-y: auto;
+    /* ... */
+}

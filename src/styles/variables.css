@@ -1,0 +1,37 @@
+:root {
+    /* --- TEMEL RENKLER --- */
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+
+    /* --- ARKA PLANLAR --- */
+    /* Figma'daki derin mor-mavi gradyanı */
+    --gradient-bg-main: linear-gradient(110deg, #320364 0%, #300361 100%);
+    /* Daha açık, saydam arkaplanlar (kartlar, tablolar) */
+    --color-bg-card: rgba(255, 255, 255, 0.05);
+    /* Beyazın hafif saydam tonu */
+
+    /* --- METİN RENKLERİ --- */
+    --color-text-primary: var(--color-white);
+    --color-text-secondary: rgba(255, 255, 255, 0.6);
+    /* Soluk metinler */
+    --color-text-40-opacity: rgba(255, 255, 255, 0.4);
+    /* Navigasyon varsayılan metin */
+
+    /* --- VURGU RENKLERİ (İŞLEMLER & BUTONLAR) --- */
+    /* Gelir rengi (Figma'daki yeşil-turuncu) */
+    --color-income: #24A22E;
+    /* Gider rengi (Figma'daki koyu kırmızı/mor) */
+    --color-expense: #FF6596;
+
+    /* Navigasyon Aktif Buton Gradyanı */
+    --gradient-button: linear-gradient(90deg, #FFC727 0%, #9E40BA 50%, #7000FF 100%);
+    --shadow-button: 0px 4px 6px rgba(0, 0, 0, 0.2);
+
+    /* --- TABLO & LİSTE RENKLERİ --- */
+    --color-border-table: rgba(255, 255, 255, 0.1);
+
+    /* --- DİĞER --- */
+    --border-radius-base: 10px;
+    --spacing-unit: 8px;
+    /* Genel boşluklar için birim */
+}

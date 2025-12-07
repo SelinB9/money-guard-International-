@@ -1,0 +1,56 @@
+.tableContainer {
+    width: 100%;
+    /* Figma'daki kart görünümü */
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    box-shadow: 0 4px 60px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.tableWrapper {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--color-white);
+    min-width: 700px;
+    /* Tablet/Desktop için minimum genişlik */
+}
+
+/* Başlık (Header) Stili */
+.table thead tr {
+    /* Başlık satırı arkaplanı */
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.table th {
+    font-weight: 700;
+    padding: 16px 20px;
+    text-align: left;
+    color: var(--color-white);
+    /* Satır alt çizgisi, başlık kısmını içerikten ayırır */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-transform: uppercase;
+}
+
+/* Başlık Sütun Genişlikleri (Item CSS ile uyumlu olmalı) */
+.table th:nth-child(4) {
+    width: 25%;
+}
+
+/* Comment */
+.table th:last-child {
+    width: 150px;
+    text-align: center;
+}
+
+/* Actions */
+
+
+.placeholder {
+    text-align: center;
+    padding: 50px;
+    color: var(--color-text-secondary);
+}

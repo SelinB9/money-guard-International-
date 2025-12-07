@@ -1,0 +1,46 @@
+.addTransactionButton {
+    z-index: 9999;
+    /* En üstte görünürlüğü garanti eder */
+    position: fixed;
+    bottom: 40px;
+    /* Alttan boşluk */
+    right: 40px;
+    /* Sağdan boşluk */
+
+    /* Görsel Özellikler */
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+
+    /* Figma'daki Turuncu/Mor Gradyan */
+    background: var(--gradient-button);
+   
+
+    color: var(--color-white);
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+
+    /* Gölgelendirme */
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+    /* Alternatif Figma gölgesi: box-shadow: var(--shadow-fab); */
+
+    transition: transform 250ms ease-in-out;
+}
+
+.addTransactionButton:hover {
+    transform: scale(1.1);
+}
+
+/* Mobil için konumu ayarlama */
+@media screen and (max-width: 767px) {
+    .addTransactionButton {
+        bottom: 20px;
+        right: 20px;
+    }
+}

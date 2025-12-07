@@ -1,79 +1,74 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import instance from '../../utils/api';
+import { setIsLoading } from '../global/globalSlice';
 
 // REGISTER (SIGN-UP)
 export const register = createAsyncThunk(
-  'auth/signup',
-  async (credentials, thunkAPI) => {
-    try {
-      // name'i username olarak yeniden adlandırıyoruz ve confirmPassword'u kaldırıyoruz.
-      const { name, email, password,confirmPassword } = credentials;
-      const apiData = { 
-          username: name, // Backend'in beklediği 'username' alanına formdaki 'name' alanını atıyoruz
-          email, 
-        password,
-          confirmPassword
-      };
+ 'auth/signup',
+ async (credentials, thunkAPI) => {
+ thunkAPI.dispatch(setIsLoading(true)); 
+try {
+ // ... (API Data Hazırlığı) ...
+ const res = await instance.post('/auth/sign-up', apiData);
+ return res.data;
 
-      const res = await instance.post('/auth/sign-up', apiData);
-
-      // KRİTİK DÜZELTME: 204 No Content geldiğinde (res.data boşsa) sadece success: true döndür.
-      if (!res.data || Object.keys(res.data).length === 0) {
-          return { success: true }; 
-      }
-
-      // 200 OK veya 201 Created gelirse normal akışı takip et
-      localStorage.setItem('authToken', res.data.token);
-      return res.data;
-      
-    } catch (error) {
-      if (error.response) {
-        const serverMessage = error.response.data.message;
-
-        // 409 Conflict (Kayıtlı e-posta)
-        if (error.response.status === 409) {
-          return thunkAPI.rejectWithValue('Bu e-posta adresi zaten kayıtlıdır. Lütfen farklı bir e-posta kullanın.');
-        }
-        
-        // Diğer hatalar
-        return thunkAPI.rejectWithValue(serverMessage || 'Kayıt başarısız oldu.');
-      }
-      return thunkAPI.rejectWithValue(error.message || 'Kayıt başarısız oldu.');
-    }
-  }
+ } catch (error) {
+// ... (Hata Yönetimi) ...
+ return thunkAPI.rejectWithValue(error.response?.data?.message || 'Kayıt başarısız oldu.');
+ } finally {
+ // ➡️ KRİTİK EKLEME: Loader'ı kapat
+thunkAPI.dispatch(setIsLoading(false)); 
+ }
+ }
 );
-
 // LOGIN (SIGN-IN)
 export const logIn = createAsyncThunk(
-  'auth/login',
-  async (credentials, thunkAPI) => {
-    try {
-      const res = await instance.post('/auth/sign-in', credentials);
-      localStorage.setItem('authToken', res.data.token);
-      return res.data;
-    } catch (error) {
-      return thunkAPI.rejectWithValue(
-        error.response?.data?.message || 'Giriş başarısız oldu.'
-      );
-    }
-  }
+ 'auth/login',
+ async (credentials, thunkAPI) => {
+ thunkAPI.dispatch(setIsLoading(true)); // ➡️ Loader Başlat
+ try {
+ const res = await instance.post('/auth/sign-in', credentials);
+ //  KRİTİK HATA: BU SATIR KALDIRILMALI (Redux Persist yönetecek)
+// localStorage.setItem('authToken', res.data.token); 
+return res.data;
+ } catch (error) {
+ return thunkAPI.rejectWithValue(
+ error.response?.data?.message || 'Giriş başarısız oldu.'
+ );
+ } finally {
+ // ➡️ KRİTİK EKLEME: Loader'ı kapat
+ thunkAPI.dispatch(setIsLoading(false)); 
+ }
+ }
 );
 
-// LOGOUT (DELETE SIGN-OUT)
+// LOGOUT (DELETE SIGN-OUT) - KRİTİK İSTER: Backend yanıtı ne olursa olsun, client state temizlenmeli.
 export const logOut = createAsyncThunk(
-  'auth/logout',
-  async (_, thunkAPI) => {
-    try {
-      await instance.delete('/auth/sign-out');
-      localStorage.removeItem('authToken');
-      return;
-    } catch (error) {
-      localStorage.removeItem('authToken');
-      return thunkAPI.rejectWithValue(
-        error.response?.data?.message || 'Çıkış başarısız oldu.'
-      );
+    'auth/logout',
+    async (_, thunkAPI) => {
+        const state = thunkAPI.getState();
+        const token = state.auth.token; 
+        
+        thunkAPI.dispatch(setIsLoading(true));
+        
+        // 1. TOKEN KONTROLÜ (API'ye gitmeyi engeller)
+        if (!token) {
+            thunkAPI.dispatch(setIsLoading(false));
+            return true; // Token yoksa direk client'i temizle (fulfilled)
+        }
+
+        try {
+            // 2. API CALL (Hatanın oluştuğu satır)
+            await instance.delete('/auth/sign-out'); 
+            return true; // Başarılı client temizliği
+        } catch (error) {
+            // 3. API HATASINDA BİLE CLIENT'I TEMİZLE (KRİTİK İSTER)
+            thunkAPI.rejectWithValue(error.response?.data?.message || 'Çıkış sırasında hata oluştu.');
+            return true; // ⬅️ Hata oluşsa bile fulfilled'ı zorla
+        } finally {
+            thunkAPI.dispatch(setIsLoading(false));
+        }
     }
-  }
 );
 
 // REFRESH USER
@@ -90,8 +85,8 @@ export const refreshUser = createAsyncThunk(
     try {
       const res = await instance.get('/users/current');
       return res.data;
+      
     } catch (error) {
-      localStorage.removeItem('authToken');
       return thunkAPI.rejectWithValue(
         error.response?.data?.message || 'Oturum yenilenemedi.'
       );

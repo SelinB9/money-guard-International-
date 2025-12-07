@@ -1,0 +1,97 @@
+/* AddTransactionForm.module.css'teki aynı stil kodlarını burada kullanıyoruz */
+
+.formContainer {
+    /* Add form ile aynı (Arkaplan, padding, gölge) */
+    background-color: rgba(30, 25, 60, 0.8);
+    backdrop-filter: blur(25px);
+    border-radius: 20px;
+    padding: 30px 40px;
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 60px rgba(0, 0, 0, 0.5);
+    color: var(--color-white);
+}
+
+.title {
+    color: var(--color-white);
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+/* --- TİP GÖRÜNÜMÜ (Toggle yok) --- */
+.typeDisplay {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.incomeText {
+    color: var(--color-income);
+}
+
+.expenseText {
+    color: var(--color-expense);
+}
+
+
+/* --- INPUT VE ALT ÇİZGİ STİLLERİ (Add form ile aynı) --- */
+.inputGroup,
+.inputRow {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 8px;
+    margin-bottom: 25px;
+    display: flex;
+    /* ... (Diğer input stilleri) ... */
+}
+
+.inputRow {
+    gap: 20px;
+}
+
+.inputField,
+.datePicker {
+    background: transparent;
+    border: none;
+    padding: 10px 0;
+    color: var(--color-white);
+    font-size: 18px;
+    flex: 1;
+}
+
+.amountInput {
+    border-right: 1px solid rgba(255, 255, 255, 0.4);
+    padding-right: 20px;
+    width: 50%;
+    text-align: left;
+}
+
+/* --- BUTONLAR --- */
+.button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.saveButton {
+    /* SAVE butonu için Add'deki gradyanı kullan */
+    background: linear-gradient(90deg, #FF9440 0%, #FF6596 100%);
+    color: var(--color-white);
+    box-shadow: 0 4px 8px rgba(255, 101, 150, 0.3);
+}
+
+.cancelButton {
+    background-color: var(--color-white);
+    color: var(--color-black);
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.2);
+}

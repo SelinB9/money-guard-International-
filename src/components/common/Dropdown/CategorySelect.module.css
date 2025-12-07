@@ -1,0 +1,74 @@
+/* src/components/common/Dropdown/CategorySelect.module.css (FİNAL VERSİYON) */
+
+.categorySelectContainer {
+    width: 100%;
+    position: relative;
+    /* Bu bileşen, alt çizgisini AddTransactionForm'daki .inputGroup'tan alır */
+}
+
+.displayInput {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.selectedText {
+    /* Seçili metin rengi varsayılan olarak beyazdır */
+    color: var(--color-text-40-opacity);
+}
+
+.arrow {
+    transition: transform 0.3s;
+    font-size: 10px;
+    color: var(--color-text-button);
+    /* Okun rengi soluk beyaz */
+}
+
+.arrowUp {
+    transform: rotate(180deg);
+}
+
+/* --- KRİTİK: DROPDOWN AÇILAN LİSTE STİLİ (Figma) --- */
+.dropdownList {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    /* Figma'daki koyu mor, şeffaf arkaplan */
+    background-color: #3b2a65;
+    border-radius: 10px;
+    list-style: none;
+    padding: 0;
+    margin-top: 5px;
+    z-index: 1000;
+    overflow: hidden;
+    /* Kenarları yuvarlak tutar */
+
+    overflow-y: auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.dropdownItem {
+    padding: 0;
+    font-size: 16px;
+    color: var(--color-text-button);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Aktif (seçili) veya üzerine gelindiğinde mor vurgu */
+.dropdownItem:hover,
+.selectedItem {
+    background-color: #5e478f;
+    /* Koyu morun biraz daha açık tonu */
+    color: var(--color-text-button);
+}
+
+.errorMessage {
+    color: var(--color-chart-line);
+    font-size: 12px;
+    padding-top: 5px;
+}

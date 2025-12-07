@@ -11,6 +11,7 @@ import {
   REGISTER,
 } from 'redux-persist';
 import storage from 'redux-persist/lib/storage'; // defaults to localStorage
+import { globalReducer } from './global/globalSlice';
 
 // Kendi Slicer'larınızı importu
 import {financeReducer} from './finance/financeSlice';
@@ -29,6 +30,7 @@ const rootReducer = combineReducers({
   auth: authReducer,
   finance: financeReducer,
   currency: currencyReducer,
+  global: globalReducer,
 });
 
 // 3. Persist Reducer'ı Oluşturma

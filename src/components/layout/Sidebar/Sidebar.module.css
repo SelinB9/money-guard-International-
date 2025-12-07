@@ -1,6 +1,6 @@
 .sidebar {
     width: 30%;
-    height: auto;
+    height: 100vh;
     background: var(--gradient-bg-main);
     padding: 30px;
     display: flex;
@@ -10,7 +10,7 @@
 /* 2. Navigasyon Sıfırlama ve Stilleri */
 .navigation {
     width: 100%;
-    padding: 0 20px;
+    padding: 0 ;
 }
 
 .navigation ul {

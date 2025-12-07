@@ -1,0 +1,76 @@
+/* src/components/modals/LogoutModal/LogoutModal.module.css */
+
+.modalBody {
+    /* Modal kutusunun genel görünümü */
+    background-color: rgba(30, 25, 60, 0.8);
+    /* Koyu mor saydam zemin */
+    backdrop-filter: blur(25px);
+    /* Bulanık arka plan efekti */
+    border-radius: 20px;
+    /* Yumuşak köşeler */
+    padding: 40px;
+    
+    width: 50vh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* KRİTİK: Logoyu ve içeriği ortalar */
+    text-align: center;
+    color: var(--color-text-primary);
+    box-shadow: 0px 4px 60px rgba(0, 0, 0, 0.5);
+}
+
+.logoLogout {
+    /* Logo Stili (Figma'ya uygun boyut) */
+    width: 120px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+
+.modalBody p {
+    /* Yazı rengini Figma'daki gibi soluk yapalım */
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.buttonGroup {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+}
+
+/* --- LOG OUT Butonu (Onaylama) --- */
+.logoutButton {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: 700;
+
+    /* Figma'daki LogOut Gradyanı */
+    background: linear-gradient(90deg, #FF9440 0%, #FF6596 100%);
+    color: var(--color-white);
+    box-shadow: 0 4px 8px rgba(255, 101, 150, 0.3);
+}
+
+/* --- İPTAL Butonu (Vazgeçme) --- */
+.cancelButton {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: 700;
+
+    /* Beyaz buton */
+    background-color: var(--color-white);
+    color: var(--color-black);
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.2);
+}

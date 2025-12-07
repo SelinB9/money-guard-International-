@@ -1,0 +1,77 @@
+/* src/components/transaction/TransactionItem/TransactionItem.module.css */
+
+.row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 0.2s;
+}
+
+.row:last-child {
+    border-bottom: none;
+}
+
+.row td {
+    padding: 12px 20px;
+    font-size: 14px;
+    vertical-align: middle;
+    /* Metin taşmasını yönetme */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Gelir/Gider Tutar ve İşaret Renklendirmesi */
+.incomeType,
+.incomeAmount {
+    color: var(--color-income);
+    /* Yeşil (Gelir) */
+    font-weight: 700;
+}
+
+.expenseType,
+.expenseAmount {
+    color: var(--color-expense);
+    /* Pembe/Kırmızı (Gider) */
+    font-weight: 700;
+}
+
+/* Tutar Sütunu hizalaması */
+.expenseAmount,
+.incomeAmount {
+    text-align: right;
+}
+
+/* Eylem Butonları (CRUD) */
+.actionCell {
+    text-align: center;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+.deleteButton,
+.editButton {
+    border: none;
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--color-white);
+    transition: opacity 0.2s;
+}
+
+.deleteButton {
+    /* Kırmızımsı Delete butonu */
+    background: linear-gradient(90deg, #FF6596, #FF4D6E);
+}
+
+.editButton {
+    /* Mavi/Mor Edit butonu */
+    background: linear-gradient(90deg, #9753D3, #A770EF);
+}
+
+.deleteButton:hover,
+.editButton:hover {
+    opacity: 0.8;
+}

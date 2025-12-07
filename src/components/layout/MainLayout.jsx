@@ -4,8 +4,8 @@ import Navbar from './Navbar/Navbar';
 import Sidebar from './Sidebar/Sidebar';
 import styles from './MainLayout.module.css';
 import ModalAddTransaction from '../modals/ModalAddTransaction/ModalAddTransaction'; // Yeni modalı import ediyoruz
-
-
+import LogoutModal from '../modals/LogoutModal/LogoutModal';
+import ButtonAddTransactions from '../dashboard/ButtonAddTransaction';
 
 function MainLayout() {
     return (
@@ -16,10 +16,12 @@ function MainLayout() {
                 <div className={styles.sidebarContent}>
                 <Sidebar />
                 <main className={styles.dashboardContent}>
-                <Outlet />  <ModalAddTransaction/>
+                <Outlet />  <ButtonAddTransactions/>
              </main>
             </div>
             </div>
+            <ModalAddTransaction />
+            <LogoutModal />
             </div>
 
     );
