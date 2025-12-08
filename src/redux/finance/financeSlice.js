@@ -15,7 +15,8 @@ transactions: [],
  modalType: null,
  editingTransaction: null,
     categories: [],
- isCategoriesLoading: false, // ⬅️ YENİ BAYRAK
+    isCategoriesLoading: false, // ⬅️ YENİ BAYRAK
+    incomeCategoryId: null,
 };
 
 const financeSlice = createSlice({
@@ -38,17 +39,33 @@ const financeSlice = createSlice({
  extraReducers: (builder) => {
         builder
     
-    // ---  API'den gelen gerçek kategorileri kaydet ---
- .addCase(fetchCategories.pending, (state) => {
-    state.isCategoriesLoading = true;
-})
-.addCase(fetchCategories.fulfilled, (state, action) => {
-    state.isCategoriesLoading = false;
-    state.categories = action.payload; 
-})
-.addCase(fetchCategories.rejected, (state) => {
-    state.isCategoriesLoading = false;
-})
+// --- API'den gelen gerçek kategorileri kaydet ---
+        .addCase(fetchCategories.pending, (state) => {
+            state.isCategoriesLoading = true;
+            state.incomeCategoryId = null; // Beklerken temizle
+        })
+        .addCase(fetchCategories.fulfilled, (state, action) => {
+            state.isCategoriesLoading = false;
+            state.categories = action.payload;
+
+            // 2. GÜNCELLEME: Kategoriler listesinden "Income" ID'sini bulma
+            const incomeCategory = action.payload.find(cat => cat.name === 'Income');
+            
+            if (incomeCategory) {
+                // Eğer bulunursa, ID'yi state'e kaydet
+                state.incomeCategoryId = incomeCategory.id;
+            } else {
+                // Bulunamazsa null bırak (veya hata mesajı gösterilebilir)
+                state.incomeCategoryId = null; 
+            }
+        })
+        .addCase(fetchCategories.rejected, (state, action) => {
+            state.isCategoriesLoading = false;
+            // 3. GÜNCELLEME: Hata durumunda ID'yi temizle
+            state.incomeCategoryId = null; 
+            // Opsiyonel: Kategori yükleme hatasını da kaydetmek isterseniz:
+            state.error = action.payload || 'Kategori listesi yüklenemedi.'; 
+        })
             
 // --- FETCH ALL TRANSACTIONS (Başarılı) ---
  .addCase(fetchAllTransactions.fulfilled, (state, action) => {

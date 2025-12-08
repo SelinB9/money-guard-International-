@@ -22,7 +22,7 @@ import { authReducer } from './auth/authSlice';
 const persistConfig = {
   key: 'moneyguard', 
   storage,
-  whitelist: ['auth'], // Sadece 'auth' state'ini kalıcı yap (token tutmak için)
+  whitelist: ['auth','finance'], // Hem auth (token) hem de finance (incomeCategoryId) kalıcı olsun
 };
 
 // 2. Tüm Reducer'ları Birleştirme
